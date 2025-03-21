@@ -1,0 +1,13 @@
+# dependencies installed by npm
+node_modules
+.npm
+logs
+*.log
+npm-debug.log*
+
+# Mac files
+.DS_Store
+
+# build artifacts
+dist
+.netlify

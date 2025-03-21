@@ -1,0 +1,101 @@
+html, body.homepage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-size: 24px;
+}
+
+.main-logo {
+  position: absolute;
+  top: -125px;
+  left: -100px;
+  z-index: -100;
+}
+
+.homepage {
+  background: white;
+  font-family: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  text-align: center;
+  color: #333;
+}
+
+.homepage p {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+.homepage main {
+  margin: auto;
+  margin-top: auto;
+  margin-bottom: 1rem;
+  max-width: 30rem;
+}
+
+.homepage .heading {
+  margin: 0.4rem auto 0;
+  letter-spacing: -0.04em;
+}
+
+.homepage h1.heading {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.homepage h2.heading {
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+.homepage .socials {
+  display: flex;
+  justify-content: center;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  gap: 1.2rem;
+}
+
+.homepage .socials li {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.homepage .socials a {
+  color: red;
+}
+
+.homepage nav {
+  font-size: 1rem;
+  margin: 1rem;
+}
+
+.homepage nav a {
+  margin: 1rem;
+}
+
+.homepage nav a:hover {
+  text-decoration: none;
+}
+
+@media (min-width: 500px) {
+  .homepage main {
+    margin: auto;
+  }
+}
+
+@media (max-width: 1030px) {
+  .main-logo {
+    top: 0;
+    left: 0;
+    width: 50vh;
+    float: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-logo {
+    width: 25vh;
+  }
+}

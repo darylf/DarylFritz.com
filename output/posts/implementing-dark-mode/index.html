@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore articles on web development, AI, and game design by Daryl Fritz. Learn best practices, coding techniques, and innovative solutions.">
+    <meta property="og:title" content="Daryl Fritz | Web Development, AI, and Game Design Insights">
+    <meta property="og:description" content="Explore articles on web development, AI, and game design by Daryl Fritz. Learn best practices, coding techniques, and innovative solutions.">
+    <meta property="og:image" content="/assets/images/your-blog-thumbnail.jpg">
+    <meta property="og:url" content="https://darylfritz.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Daryl Fritz | Web Development, AI, and Game Design Insights">
+    <meta name="twitter:description" content="Explore articles on web development, AI, and game design by Daryl Fritz.">
+    <meta name="twitter:image" content="https://darylfritz.com/assets/images/your-blog-thumbnail.jpg">
+
+    <title>
+      A Smarter Approach to Implementing Dark Mode | Daryl Fritz
+    </title>
+    <link rel="stylesheet" href="/assets/css/articles.css">
+    <link href="https://unpkg.com/prismjs@1.20.0/themes/prism-okaidia.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="container">
+      <header>
+          <h1>Daryl Fritz</h1>
+      </header>
+      
+      <main>
+        <article>
+<h1><strong>A Smarter Approach to Implementing Dark Mode</strong></h1>
+<h3><strong>Beyond the Basics: Handling Edge Cases, Performance, and Accessibility</strong></h3>
+<p>Dark mode is no longer just a <strong>nice-to-have</strong> feature—it’s an expectation. Users demand it, browsers support it, and many modern applications include it by default.</p>
+<p>At a glance, implementing dark mode seems simple:<br>
+✅ Define CSS variables.<br>
+✅ Use <code>prefers-color-scheme</code>.<br>
+✅ Add a manual toggle.</p>
+<p>But in real-world applications, <strong>things get messy</strong>:</p>
+<ul>
+<li><strong>What about images, icons, and third-party components that don’t adapt?</strong></li>
+<li><strong>How do we ensure accessibility beyond just color contrast?</strong></li>
+<li><strong>What’s the best way to handle theming in a scalable app?</strong></li>
+</ul>
+<p>This guide moves beyond the basics and dives into the <strong>real challenges</strong> of implementing dark mode <strong>properly</strong>—with maintainability, performance, and usability in mind.</p>
+<hr>
+<h2><strong>1. The Standard Approach (And Its Limits)</strong></h2>
+<p>The most common way to enable dark mode is using <strong>CSS variables</strong> and the <code>prefers-color-scheme</code> media query:</p>
+<h3><strong>CSS Setup (Basic Implementation)</strong></h3>
+<pre class="language-css"><code class="language-css"><span class="highlight-line"><span class="token selector">:root</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token property">--bg-color</span><span class="token punctuation">:</span> #ffffff<span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token property">--text-color</span><span class="token punctuation">:</span> #000000<span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">prefers-color-scheme</span><span class="token punctuation">:</span> dark<span class="token punctuation">)</span></span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token selector">:root</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">    <span class="token property">--bg-color</span><span class="token punctuation">:</span> #121212<span class="token punctuation">;</span></span>
+<span class="highlight-line">    <span class="token property">--text-color</span><span class="token punctuation">:</span> #ffffff<span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token punctuation">}</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token selector">body</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--bg-color<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--text-color<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token property">transition</span><span class="token punctuation">:</span> background-color 0.3s<span class="token punctuation">,</span> color 0.3s<span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span></code></pre>
+<h3><strong>Where This Falls Short:</strong></h3>
+<p>✔ <strong>No manual override</strong> – Users can’t switch modes themselves.<br>
+✔ <strong>No handling of images/icons</strong> – Some assets may still be bright.<br>
+✔ <strong>No consideration for third-party components</strong> – External libraries may not respect your theme.<br>
+✔ <strong>No scalability</strong> – Hardcoded variables become unmanageable in larger apps.</p>
+<p>Let's improve on this.</p>
+<hr>
+<h2><strong>2. Handling Images, Icons, and Third-Party Components</strong></h2>
+<p>Dark mode isn’t just about background and text colors—<strong>images and UI elements also need to adapt</strong>.</p>
+<h3><strong>Problem 1: Images That Stay Bright in Dark Mode</strong></h3>
+<p>A common issue is <strong>white-background images that look unnatural in dark mode</strong>.</p>
+<p>✅ <strong>Solution: Use <code>filter: invert()</code> for simple fixes</strong><br>
+If an image has a white background, <strong>inverting colors can help</strong>:</p>
+<pre class="language-css"><code class="language-css"><span class="highlight-line"><span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">prefers-color-scheme</span><span class="token punctuation">:</span> dark<span class="token punctuation">)</span></span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token selector">img.auto-dark</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">    <span class="token property">filter</span><span class="token punctuation">:</span> <span class="token function">invert</span><span class="token punctuation">(</span>1<span class="token punctuation">)</span> <span class="token function">hue-rotate</span><span class="token punctuation">(</span>180deg<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token punctuation">}</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span></code></pre>
+<p>✅ <strong>Solution: Serve Dark Mode-Specific Images</strong><br>
+For more control, use the <code>picture</code> element to load <strong>different assets based on the theme</strong>:</p>
+<pre class="language-html"><code class="language-html"><span class="highlight-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>picture</span><span class="token punctuation">></span></span></span>
+<span class="highlight-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>source</span> <span class="token attr-name">srcset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>logo-dark.png<span class="token punctuation">"</span></span> <span class="token attr-name">media</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>(prefers-color-scheme: dark)<span class="token punctuation">"</span></span><span class="token punctuation">></span></span></span>
+<span class="highlight-line">  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>logo-light.png<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Logo<span class="token punctuation">"</span></span><span class="token punctuation">></span></span></span>
+<span class="highlight-line"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>picture</span><span class="token punctuation">></span></span></span></code></pre>
+<hr>
+<h3><strong>Problem 2: SVG Icons That Don't Change Colors</strong></h3>
+<p>SVGs don’t automatically adapt in dark mode. The fix? <strong>Make them inherit text color</strong>:</p>
+<pre class="language-css"><code class="language-css"><span class="highlight-line"><span class="token selector">svg</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token property">fill</span><span class="token punctuation">:</span> currentColor<span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span></code></pre>
+<p>This ensures that when text color changes in dark mode, <strong>icons update automatically</strong>.</p>
+<hr>
+<h3><strong>Problem 3: Third-Party Libraries That Don't Support Themes</strong></h3>
+<p>Many UI libraries don’t respect dark mode by default.<br>
+✅ <strong>Solution: Wrap them in a themed container</strong></p>
+<p>If a library applies fixed styles, override them at a higher specificity:</p>
+<pre class="language-css"><code class="language-css"><span class="highlight-line"><span class="token selector">.dark-mode .some-library-component</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--bg-color<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token property">color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--text-color<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span></code></pre>
+<p>Some libraries (like Material UI) support theming natively. If your library doesn’t, consider using <strong>CSS variables to enforce dark mode styles.</strong></p>
+<hr>
+<h2><strong>3. Improving Theme Switching with JavaScript (The Right Way)</strong></h2>
+<h3><strong>Avoiding Inline JavaScript</strong></h3>
+<p>Instead of inserting a script tag directly in HTML, use a <strong>modular approach</strong>:</p>
+<h4><strong>dark-mode.js</strong></h4>
+<pre class="language-js"><code class="language-js"><span class="highlight-line"><span class="token keyword">function</span> <span class="token function">setDarkMode</span><span class="token punctuation">(</span><span class="token parameter">isEnabled</span><span class="token punctuation">)</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  document<span class="token punctuation">.</span>documentElement<span class="token punctuation">.</span>classList<span class="token punctuation">.</span><span class="token function">toggle</span><span class="token punctuation">(</span><span class="token string">"dark-mode"</span><span class="token punctuation">,</span> isEnabled<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  localStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">"darkMode"</span><span class="token punctuation">,</span> isEnabled <span class="token operator">?</span> <span class="token string">"enabled"</span> <span class="token operator">:</span> <span class="token string">"disabled"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">export</span> <span class="token keyword">function</span> <span class="token function">initDarkMode</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token keyword">const</span> savedPreference <span class="token operator">=</span> localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">"darkMode"</span><span class="token punctuation">)</span> <span class="token operator">===</span> <span class="token string">"enabled"</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token function">setDarkMode</span><span class="token punctuation">(</span>savedPreference<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">  document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"darkModeToggle"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">    <span class="token function">setDarkMode</span><span class="token punctuation">(</span><span class="token operator">!</span>document<span class="token punctuation">.</span>documentElement<span class="token punctuation">.</span>classList<span class="token punctuation">.</span><span class="token function">contains</span><span class="token punctuation">(</span><span class="token string">"dark-mode"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span></span></code></pre>
+<h4><strong>main.js</strong></h4>
+<pre class="language-js"><code class="language-js"><span class="highlight-line"><span class="token keyword">import</span> <span class="token punctuation">{</span> initDarkMode <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"./dark-mode.js"</span><span class="token punctuation">;</span></span>
+<span class="highlight-line">document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"DOMContentLoaded"</span><span class="token punctuation">,</span> initDarkMode<span class="token punctuation">)</span><span class="token punctuation">;</span></span></code></pre>
+<h3><strong>Why This Is Better:</strong></h3>
+<p>✔ <strong>Encapsulated logic</strong> – Dark mode logic is now reusable.<br>
+✔ <strong>Avoids inline JavaScript</strong> – Clean separation of concerns.<br>
+✔ <strong>Respects user preferences on reload</strong> – <code>localStorage</code> ensures persistence.</p>
+<hr>
+<h2><strong>4. Implementing Dark Mode in React (Scalable Approach)</strong></h2>
+<p>Using <strong>Styled Components</strong> in React? Let’s do this the right way with <strong>ThemeProvider</strong> and <strong>context</strong>.</p>
+<h3><strong>Step 1: Define Light and Dark Themes</strong></h3>
+<pre class="language-jsx"><code class="language-jsx"><span class="highlight-line"><span class="token keyword">const</span> lightTheme <span class="token operator">=</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token literal-property property">background</span><span class="token operator">:</span> <span class="token string">"#ffffff"</span><span class="token punctuation">,</span></span>
+<span class="highlight-line">  <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"#000000"</span><span class="token punctuation">,</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">const</span> darkTheme <span class="token operator">=</span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token literal-property property">background</span><span class="token operator">:</span> <span class="token string">"#121212"</span><span class="token punctuation">,</span></span>
+<span class="highlight-line">  <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"#ffffff"</span><span class="token punctuation">,</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span><span class="token punctuation">;</span></span></code></pre>
+<h3><strong>Step 2: Create a Theme Context</strong></h3>
+<pre class="language-jsx"><code class="language-jsx"><span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">import</span> <span class="token punctuation">{</span> createContext<span class="token punctuation">,</span> useState<span class="token punctuation">,</span> useContext <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"react"</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token keyword">import</span> <span class="token punctuation">{</span> ThemeProvider <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"styled-components"</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">const</span> ThemeContext <span class="token operator">=</span> <span class="token function">createContext</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">export</span> <span class="token keyword">const</span> <span class="token function-variable function">ThemeProviderWrapper</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> children <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token keyword">const</span> <span class="token punctuation">[</span>darkMode<span class="token punctuation">,</span> setDarkMode<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">useState</span><span class="token punctuation">(</span></span>
+<span class="highlight-line">    localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">"darkMode"</span><span class="token punctuation">)</span> <span class="token operator">===</span> <span class="token string">"enabled"</span></span>
+<span class="highlight-line">  <span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">  <span class="token keyword">return</span> <span class="token punctuation">(</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">ThemeContext.Provider</span></span> <span class="token attr-name">value</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">{</span> darkMode<span class="token punctuation">,</span> setDarkMode <span class="token punctuation">}</span><span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token plain-text">
+<span class="highlight-line">      </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">ThemeProvider</span></span> <span class="token attr-name">theme</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span>darkMode <span class="token operator">?</span> darkTheme <span class="token operator">:</span> lightTheme<span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token plain-text"></span>
+<span class="highlight-line">        </span><span class="token punctuation">{</span>children<span class="token punctuation">}</span><span class="token plain-text"></span>
+<span class="highlight-line">      </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">ThemeProvider</span></span><span class="token punctuation">></span></span><span class="token plain-text"></span>
+    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span><span class="token class-name">ThemeContext.Provider</span></span><span class="token punctuation">></span></span>
+<span class="highlight-line">  <span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">export</span> <span class="token keyword">const</span> <span class="token function-variable function">useTheme</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">useContext</span><span class="token punctuation">(</span>ThemeContext<span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token operator">%</span><span class="token punctuation">{</span> endraw <span class="token operator">%</span><span class="token punctuation">}</span></span></code></pre>
+<h3><strong>Step 3: Use the Context in Your App</strong></h3>
+<pre class="language-jsx"><code class="language-jsx"><span class="highlight-line"><span class="token keyword">import</span> <span class="token punctuation">{</span> useTheme <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"./ThemeProvider"</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line"><span class="token keyword">const</span> <span class="token function-variable function">DarkModeToggle</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span></span>
+<span class="highlight-line">  <span class="token keyword">const</span> <span class="token punctuation">{</span> darkMode<span class="token punctuation">,</span> setDarkMode <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token function">useTheme</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">  <span class="token keyword">return</span> <span class="token punctuation">(</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">onClick</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">setDarkMode</span><span class="token punctuation">(</span><span class="token operator">!</span>darkMode<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token plain-text">
+<span class="highlight-line">      Toggle Dark Mode</span>
+    </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+<span class="highlight-line">  <span class="token punctuation">)</span><span class="token punctuation">;</span></span>
+<span class="highlight-line"><span class="token punctuation">}</span><span class="token punctuation">;</span></span></code></pre>
+<p>✅ <strong>Why This Is Better:</strong><br>
+✔ Uses <strong>context</strong> for theme management.<br>
+✔ Avoids repetitive <code>useState</code> logic in multiple components.<br>
+✔ <strong>Easier to scale</strong> in larger applications.</p>
+<hr>
+<h2><strong>Final Thoughts: What Most People Miss About Dark Mode</strong></h2>
+<h3><strong>🚀 Accessibility Considerations</strong></h3>
+<ul>
+<li>Ensure <strong>sufficient contrast</strong> for readability.</li>
+<li>Use <code>prefers-reduced-motion</code> for users sensitive to animations.</li>
+</ul>
+<h3><strong>⚡ Performance Considerations</strong></h3>
+<ul>
+<li>Avoid heavy CSS animations that can affect scrolling performance.</li>
+<li>If using a <strong>theme switcher</strong>, defer large theme files to prevent unnecessary loading.</li>
+</ul>
+<h3><strong>🎯 What’s Next?</strong></h3>
+<p>How do you handle dark mode in your projects? Have you encountered tricky edge cases? Let’s discuss in the comments!</p>
+
+         </article>
+      </main>
+
+      <footer>
+          <p>&copy; 2025 Daryl Fritz. All rights reserved.</p>
+      </footer>
+    </div>
+</body>
+</html>
