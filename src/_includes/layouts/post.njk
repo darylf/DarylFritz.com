@@ -1,0 +1,24 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+  <article class="post">
+    {% if hero_image %}
+      <img src="/assets/images/{{ hero_image }}" alt="{{ title }}" class="post-hero-image">
+    {% endif %}
+
+    <h1 class="post-title">{{ title }}</h1>
+
+    {% if excerpt %}<p class="tldr">{{ excerpt }}</p>{% endif %}
+    {{ content | safe }}
+  
+    <footer class="post-footer">
+      {% if tags %}
+        <div class="post-tags">
+          {% for tag in tags %}
+            <a href="/tags/{{ tag | slugify }}" class="tag">{{ tag }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </footer>
+  </article>
+{% endblock %}

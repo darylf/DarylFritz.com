@@ -1,0 +1,21 @@
+:root {
+  /* Typography */
+  --font-body: 'Roboto', sans-serif;
+  --font-heading: 'Merriweather Sans', sans-serif;
+  --font-size-base: 1rem; /* based on html 24px = 1rem = 24px */
+  --font-size-sm: 0.9rem;
+  --font-size-lg: 1.2rem;
+  --font-size-xl: 1.5rem;
+  --font-size-xxl: 2rem;
+
+  /* Colors */
+  --text-color: #333;
+  --text-light: #666;
+  --color-link: #3b82f6;
+  --color-accent: #3b82f6;
+  --bg-color: #ffffff;
+
+  /* Layout */
+  --max-width: 50rem; /* Homepage and normal pages should be wider */
+  --gap: 1.2rem;
+}

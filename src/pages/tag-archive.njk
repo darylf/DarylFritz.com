@@ -1,0 +1,28 @@
+---
+pagination:
+  data: collections
+  size: 1
+  alias: tag
+  addAllPagesToCollections: true
+layout: layouts/base.njk
+permalink: /tags/{{ tag | slugify }}/
+eleventyComputed:
+  title: Posts tagged with "{{ tag }}"
+  canonicalUrl: "https://darylfritz.com/tags/{{ tag | slug }}/"
+  meta:
+    ogTitle: "Posts tagged with '{{ tagName }}' – Daryl Fritz"
+    ogDescription: "Explore all blog posts related to '{{ tagName }}' including tips, examples, and insights from a senior full-stack developer."
+    ogType: "website"
+    ogUrl: "https://darylfritz.com/tags/{{ tagName | slug }}/"
+    ogImage: "https://darylfritz.com/images/blog-preview.jpg"
+    twitterCard: "summary_large_image"
+    twitterTitle: "Posts tagged with '{{ tagName }}'"
+    twitterDescription: "See all Daryl Fritz blog posts related to '{{ tagName }}'."
+    twitterImage: "https://darylfritz.com/images/blog-preview.jpg"
+
+---
+<h1>Tagged "{{ tag }}"</h1>
+
+{% set posts = collections[tag] | reverse %}
+{% include "partials/content/post-list-items.njk" %}
+

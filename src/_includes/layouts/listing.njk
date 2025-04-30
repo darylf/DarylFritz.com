@@ -1,0 +1,17 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+  <section class="post-listing">
+    <h1>{{ title }}</h1>
+
+    {% if description %}
+      <p class="page-description">{{ description }}</p>
+    {% endif %}
+
+    {% if posts and posts.length %}
+      {% include "partials/content/post-list-items.njk" %}
+    {% else %}
+      <p>No posts found.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,33 @@
+<footer style="margin-bottom: 0;padding: 2rem; background: #f9f9f9; font-family: sans-serif; font-size: 0.95rem; line-height: 1.5;">
+  <p><strong>Daryl Fritz</strong> is a senior full-stack developer and software architect in Toronto.</p>
+
+  <section aria-label="Footer site links">
+    {% include "./nav.njk" %}
+    
+    <ul class="socials">
+      <li><span id="email-link">{% include_svg 'envelope.svg' %}</span></li>
+      <li><a href="https://www.linkedin.com/in/darylfritz" rel="me" target="_blank" aria-label="LinkedIn">{% include_svg 'linkedin.svg' %}</a></li>
+      <li><a href="https://github.com/darylf" rel="me" target="_blank" aria-label="GitHub">{% include_svg 'github.svg' %}</a></li>
+      <li><a href="https://mastodon.social/@DarylFritz" rel="me" target="_blank" aria-label="Mastodon">{% include_svg 'mastodon.svg' %}</a></li>
+      <li><a href="https://www.last.fm/user/madcowdzz" rel="me" target="_blank" aria-label="Last.fm">{% include_svg 'lastfm.svg' %}</a></li>
+    </ul>
+
+    <script>
+      (function () {
+        const container = document.getElementById("email-link");
+        if (!container) return;
+        const icon = container.innerHTML;
+        const encoded = "bWFpbHRvOmRhcnlsQGRhcnlsZnJpdHouY29t";
+        const decoded = atob(encoded);
+
+        container.innerHTML = `
+          <a href="${decoded}" rel="me" target="_blank" aria-label="Email Daryl" class="social-icon">
+            ${icon}
+          </a>`;
+      })();
+    </script>
+  </section>
+
+  <p>Looking for someone to modernize legacy systems? <a href="/contact/" style="color: #0077cc;">Let’s talk.</a></p>
+  <p style="color: #888;">&copy; 2025 Daryl Fritz – Full-Stack Developer & Software Architect in Toronto.</p>
+</footer>
