@@ -13,12 +13,14 @@
   
     <footer class="post-footer">
       {% if tags %}
-        <div class="post-tags">
+        <p class="post-tags-inline">
+          Filed under:
           {% for tag in tags %}
-            <a href="/tags/{{ tag | slugify }}" class="tag">{{ tag }}</a>
+            <a href="/tags/{{ tag | slugify }}">{{ tag }}</a>{% if not loop.last %},{% endif %}
           {% endfor %}
-        </div>
+        </p>
       {% endif %}
     </footer>
+
   </article>
 {% endblock %}

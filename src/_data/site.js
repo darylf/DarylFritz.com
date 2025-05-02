@@ -1,6 +1,6 @@
 module.exports = {
   header_title: "Daryl Fritz",
-  header_subtitle: "Full-Stack Developer",
+  header_subtitle: "Senior Full-Stack Developer in Toronto",
   title: "Daryl Fritz – Senior Full-Stack Developer & Software Architect",
   description:
     "Daryl Fritz is a senior full-stack developer and software architect based in Toronto. He shares practical insights on software architecture, legacy systems, and modern dev practices.",

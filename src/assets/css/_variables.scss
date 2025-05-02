@@ -1,21 +1,22 @@
 :root {
-  /* Typography */
-  --font-body: 'Roboto', sans-serif;
-  --font-heading: 'Merriweather Sans', sans-serif;
-  --font-size-base: 1rem; /* based on html 24px = 1rem = 24px */
-  --font-size-sm: 0.9rem;
-  --font-size-lg: 1.2rem;
-  --font-size-xl: 1.5rem;
-  --font-size-xxl: 2rem;
+    /* Typography */
+    --font-family-body: 'Roboto', sans-serif;
+    --font-family-heading: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-size-base: 0.8rem;
+    --font-weight-body: 300;
+    --font-weight-heading: 700;
+    --line-height-base: 1.6;
+    
+    /* Color palette */
+    --color-text: #333;
+    --color-muted: #666;
+    --color-link: #3b82f6;
+    --color-accent: #3b82f6;
+    --color-bg: #fff; // Or a light gray, e.g. #f9f9f9
 
-  /* Colors */
-  --text-color: #333;
-  --text-light: #666;
-  --color-link: #3b82f6;
-  --color-accent: #3b82f6;
-  --bg-color: #ffffff;
-
-  /* Layout */
-  --max-width: 50rem; /* Homepage and normal pages should be wider */
-  --gap: 1.2rem;
+    --max-width: 30rem;
+    --gap: 1.2rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-xl: 2rem;
 }

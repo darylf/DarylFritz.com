@@ -3,9 +3,15 @@
 <head>
   {% include "partials/structure/head.njk" %}
 </head>
-<body>
+<body class="page">
+  <img src="/assets/images/spacecow_08.jpg" class="main-logo" alt="Logo of Daryl Fritz, Full-Stack Developer">
   <div class="wrapper">
-    {% include "partials/structure/header.njk" %}
+    <header>
+      <h1>{{ site.header_title }}</h1>
+      <h2>{{ site.header_subtitle }}</h2>
+      <p class="subtitle">Tech Consultant | Software Architect | Cloud Platforms</p>
+    </header>
+
     {% include "partials/structure/nav.njk" %}
     <main id="{{ pageId }}">
       {% block content %}{{ content | safe }}{% endblock %}

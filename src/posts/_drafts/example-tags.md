@@ -1,11 +1,9 @@
 ---
-title: Example Post - Markdown Elements
+title: Example Post
 description: A sample blog post showing common Markdown and HTML elements.
 date: 2025-04-28
 tags: [styleguide, example, markdown]
 ---
-
-# Heading Level 1
 
 ## Heading Level 2
 
@@ -107,15 +105,3 @@ Sometimes you might want a custom tag:
   <p>Hidden content appears here.</p>
 </details>
 ```
-
----
-
-## Footnote
-
-This is an example sentence with a footnote.[^1]
-
-[^1]: Here is the footnote.
-
----
-
-That's it! 🎉 This page displays all the essential Markdown and HTML elements you might need for your blog posts.
