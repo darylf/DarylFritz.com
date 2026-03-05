@@ -1,26 +1,25 @@
-{% extends "layouts/base.njk" %}
+---
+layout: layouts/base.njk
+---
 
-{% block content %}
+<main class="page">
   <article class="post">
-    {% if hero_image %}
-      <img src="/assets/images/{{ hero_image }}" alt="{{ title }}" class="post-hero-image">
-    {% endif %}
+    <header class="post__header">
+      <h1 class="post__title">{{ title }}</h1>
 
-    <h1 class="post-title">{{ title }}</h1>
+      {# Meta (date, reading time, tags) #}
+      {% include "components/post-meta.njk" %}
+    </header>
 
-    {% if excerpt %}<p class="tldr">{{ excerpt }}</p>{% endif %}
-    {{ content | safe }}
-  
-    <footer class="post-footer">
-      {% if tags %}
-        <p class="post-tags-inline">
-          Filed under:
-          {% for tag in tags %}
-            <a href="/tags/{{ tag | slugify }}">{{ tag }}</a>{% if not loop.last %},{% endif %}
-          {% endfor %}
-        </p>
-      {% endif %}
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    <footer class="post__footer">
+      <a class="post__back" href="/posts/">← Back to Posts</a>
     </footer>
-
   </article>
-{% endblock %}
+
+  {# Similar Articles (pass a list in `similarItems`) #}
+  {% include "components/similar-articles.njk" %}
+</main>

@@ -1,0 +1,12 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>
+  {% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }}{% endif %}
+</title>
+
+{% if description %}
+  <meta name="description" content="{{ description }}">
+{% endif %}
+
+<link rel="icon" href="data:,">

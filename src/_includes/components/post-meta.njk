@@ -1,0 +1,26 @@
+<div class="post__meta">
+  {% if hideMetaDate != true %}
+    <time datetime="{{ page.date | date('yyyy-MM-dd') }}">
+      {{ page.date | date('MMM d, yyyy') }}
+    </time>
+  {% endif %}
+
+  {% if readingTime %}
+    {% if hideMetaDate != true %}<span class="post__meta-sep">•</span>{% endif %}
+    <span>{{ readingTime }} min read</span>
+  {% endif %}
+
+  {% if tags and tags.length %}
+    <span class="post__meta-sep">•</span>
+    <ul class="tag-list" aria-label="Tags">
+      {% for t in tags %}
+        {# Skip common “system” tags if you use them #}
+        {% if t != "all" and t != "nav" and t != "posts" and t != "post" and t != "micro" %}
+          <li class="tag-list__item">
+            <a class="tag" href="/tags/{{ t | slug }}/">{{ t }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

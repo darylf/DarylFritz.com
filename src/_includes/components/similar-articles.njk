@@ -1,0 +1,24 @@
+{% if similarItems and similarItems.length %}
+  <aside class="similar" aria-label="Similar Articles">
+    <h2 class="similar__title">Similar Articles</h2>
+
+    <ul class="similar__list">
+      {% for item in similarItems %}
+        <li class="similar__item">
+          <a class="similar__link" href="{{ item.url }}">
+            {# Regular posts: title. Micro posts: titleless → timestamp label #}
+            {% if item.data and item.data.title %}
+              {{ item.data.title }}
+            {% else %}
+              {{ item.date | date('MMM d, yyyy') }} • {{ item.date | date('h:mm a') }}
+            {% endif %}
+          </a>
+
+          <time class="similar__time" datetime="{{ item.date | date('yyyy-MM-dd') }}">
+            {{ item.date | date('MMM d, yyyy') }}
+          </time>
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+{% endif %}

@@ -1,0 +1,27 @@
+{% if items and items.length %}
+  <ul class="post-list">
+    {% for item in items %}
+      <li class="post-list__item">
+        <a class="post-list__link" href="{{ item.url }}">
+          <span class="post-list__title">
+            {% if item.data and item.data.title %}
+              {{ item.data.title }}
+            {% else %}
+              {{ item.date | date('MMM d, yyyy') }} • {{ item.date | date('h:mm a') }}
+              {% if item.data and item.data.excerpt %}
+                — {{ item.data.excerpt }}
+              {% endif %}
+            {% endif %}
+          </span>
+
+          <time class="post-list__time" datetime="{{ item.date | date('yyyy-MM-dd') }}">
+            {{ item.date | date('MMM d, yyyy') }}
+          </time>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="prose"><p>Nothing here yet.</p></div>
+{% endif %}
+

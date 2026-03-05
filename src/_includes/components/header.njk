@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <a class="site-header__name" href="/">{{ site.name or "Your Name" }}</a>
+    </div>
+
+
+    <nav class="site-nav" aria-label="Primary">
+      {% if nav and nav.primary %}
+        {% for item in nav.primary %}
+          <a class="site-nav__link" href="{{ item.href }}">{{ item.label }}</a>
+        {% endfor %}
+      {% else %}
+        <a class="site-nav__link" href="/">Home</a>
+        <a class="site-nav__link" href="/about/">About</a>
+        <a class="site-nav__link" href="/posts/">Posts</a>
+      {% endif %}
+      {% include "components/theme-toggle.njk" %}
+    </nav>
+
+  </div>
+</header>

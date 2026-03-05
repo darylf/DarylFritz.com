@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+
+<main class="page">
+  <header class="posts-head">
+    <h1 class="posts-head__title">{{ listTitle or "Posts" }}</h1>
+    {% include "components/tabs.njk" %}
+  </header>
+
+  {% include "components/post-list.njk" %}
+</main>

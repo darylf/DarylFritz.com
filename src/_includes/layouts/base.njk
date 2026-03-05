@@ -1,22 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="{{ site.lang or 'en' }}">
 <head>
-  {% include "partials/structure/head.njk" %}
+  {% include "partials/head.njk" %}
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/theme.js" defer></script>
 </head>
-<body class="page">
-  <img src="/assets/images/spacecow_08.jpg" class="main-logo" alt="Logo of Daryl Fritz, Full-Stack Developer">
-  <div class="wrapper">
-    <header>
-      <h1>{{ site.header_title }}</h1>
-      <h2>{{ site.header_subtitle }}</h2>
-      <p class="subtitle">Tech Consultant | Software Architect | Cloud Platforms</p>
-    </header>
 
-    {% include "partials/structure/nav.njk" %}
-    <main id="{{ pageId }}">
-      {% block content %}{{ content | safe }}{% endblock %}
-    </main>
-    {% include "partials/structure/footer.njk" %}
-  </div>
+<body>
+  {% include "components/header.njk" %}
+
+  {{ content | safe }}
+
+  <footer class="site-footer">
+    <div class="page">
+      <small>Copyright &copy; {{ (page.date or now) | date("yyyy") }}, {{ site.name }}</small>
+    </div>
+  </footer>
 </body>
 </html>

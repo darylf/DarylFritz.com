@@ -4,7 +4,7 @@
   "description": "Daryl's website",
   "scripts": {
     "watch:sass": "sass --watch src/assets/css:_site/assets/css",
-    "build:sass": "sass src/assets/css:_site/css",
+    "build:sass": "sass src/assets/css:_site/assets/css",
     "watch:eleventy": "eleventy --serve",
     "build:eleventy": "eleventy",
     "start": "npm-run-all build:sass --parallel watch:*",

@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+---
+
+<main class="page">
+  <article class="micro">
+    <header class="micro__header">
+      <time class="micro__time" datetime="{{ page.date.toISOString() }}">
+        {{ page.date | date('MMM d, yyyy') }} • {{ page.date | date('h:mm a') }}
+      </time>
+
+      <div class="post__meta" style="margin-top: var(--space-2);">
+        {% include "components/post-meta.njk" %}
+      </div>
+    </header>
+
+    <div class="prose prose--micro">
+      {{ content | safe }}
+    </div>
+
+    <footer class="post__footer">
+      <a class="post__back" href="/content/micro/">← Back to Micro</a>
+    </footer>
+  </article>
+
+  {% include "components/similar-articles.njk" %}
+</main>
