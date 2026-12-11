@@ -1,0 +1,26 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ (site.url + "/#person") | dump | safe }},
+  "name": {{ site.name | dump | safe }},
+  "url": {{ (site.url + "/") | dump | safe }},
+  "mainEntityOfPage": {{ (site.url + "/") | dump | safe }},
+  "image": {{ (site.url + site.image) | dump | safe }},
+  "jobTitle": {{ site.person.jobTitle | dump | safe }},
+  "description": {{ site.person.description | dump | safe }},
+  "knowsAbout": {{ site.person.knowsAbout | dump | safe }},
+  "sameAs": [
+    {{ site.socials.linkedin | dump | safe }},
+    {{ site.socials.github | dump | safe }},
+    {{ site.socials.mastodon | dump | safe }},
+    {{ site.socials.lastfm | dump | safe }}
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ site.person.address.locality | dump | safe }},
+    "addressRegion": {{ site.person.address.region | dump | safe }},
+    "addressCountry": {{ site.person.address.country | dump | safe }}
+  }
+}
+</script>

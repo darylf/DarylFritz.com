@@ -1,25 +1,140 @@
 # DarylFritz.com
 
-This website is written with a Nodejs-based Static Site Generator: Eleventy ([11ty.dev](https://11ty.dev)).
+My personal website — a modern professional website with the soul of an indie website.
 
-## TODO
+The website serves as both my professional presence and my personal corner of the internet. It prioritizes simplicity, accessibility, performance, maintainability and independence.
 
-### 11ty config
+## Technology
 
-- Add README to eleventyignore
-- Move content into a folder called "Content"
+- Eleventy — static site generation
+- Nunjucks — templates and layouts
+- Markdown — content
+- HTML and CSS — presentation
+- JavaScript — minimal enhancements
+- Luxon — date formatting
+- Playwright — development screenshots
+- Self-hosted Merriweather Sans and Roboto fonts
+- Google Tag Manager — analytics integration
 
-### Information Architecture
+## Getting started
 
-- Home
-- Blog
-  - Blog posts
-- Book Notes
-  - Book entries
-- Uses
-- About
-- Now
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
+npm start
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The generated website is written to `_site/`.
+
+Remove generated files:
+
+```bash
+npm run clean
+```
+
+## Visual testing
+
+Playwright is used to capture screenshots of every generated HTML page at desktop, tablet and mobile viewport sizes.
+
+Install the Chromium browser:
+
+```bash
+npx playwright install chromium
+```
+
+Build the website:
+
+```bash
+npm run build
+```
+
+Serve the production build:
+
+```bash
+python3 -m http.server 8080 --directory _site
+```
+
+In a separate terminal, generate screenshots:
+
+```bash
+npm run screenshots
+```
+
+Screenshots are saved to `screenshots/`, organized by viewport size. This directory is excluded from version control.
+
+To capture a deployed version of the website using the locally generated route list:
+
+```bash
+BASE_URL=https://darylfritz.com npm run screenshots
+```
+
+## Project structure
+
+```text
+.
+├── scripts/              Development utilities
+├── src/
+│   ├── _data/            Site configuration and navigation
+│   ├── _includes/
+│   │   ├── layouts/      Page templates
+│   │   └── partials/     Reusable template components
+│   ├── assets/
+│   │   ├── css/          Stylesheets
+│   │   ├── fonts/        Self-hosted fonts and licences
+│   │   └── images/       Website imagery
+│   └── ...               Website content
+├── .eleventy.js          Eleventy configuration
+└── package.json          Dependencies and development scripts
+```
+
+## Website content
+
+- Home — professional introduction
+- About — professional and personal background
+- Now — current activities and interests
+- Uses — hardware, software and tools
+- Links — curated resources from around the web
+- Colophon — how and why the website was built
+- Changelog — meaningful changes throughout the website's history
+- Sitemap — human-readable website directory
+
+## Design principles
+
+- Professional, not impersonal.
+- Independent, not unpolished.
+- Simple, not boring.
+- Content should exist because it is worth sharing.
+- Prefer web standards over unnecessary frameworks.
+- Accessibility and performance are fundamental requirements.
+- Own your content and your place on the web.
+
+## Web standards
+
+The website includes semantic HTML, responsive layouts, reduced-motion support, structured data, social metadata, IndieWeb microformats, a machine-readable sitemap and a humans.txt file.
+
+## Deployment
+
+The website is intended to be hosted on GitHub Pages at [darylfritz.com](https://darylfritz.com).
+
+The production website is generated using `npm run build`.
 
 ## Influences
 
-https://www.alexhyett.com/
+- [IndieWeb](https://indieweb.org/)
+- The independent web community
+
+---
+
+Built with Eleventy, HTML, CSS and curiosity.

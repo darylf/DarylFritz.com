@@ -1,20 +1,147 @@
-<!doctype html>
-<html lang="{{ site.lang or 'en' }}">
+{%- set isHomepage = page.url == "/" -%}
+
+{%- if isHomepage -%}
+  {%- set pageTitle = site.homepage.title -%}
+  {%- set pageDescription = site.homepage.description -%}
+{%- else -%}
+  {%- set pageTitle = title + " | " + site.name if title else site.name -%}
+  {%- set pageDescription = description or site.description -%}
+{%- endif -%}
+
+{%- set canonicalUrl = site.url + page.url -%}
+{%- set socialImage = ogImage or site.image -%}
+{%- set socialImageAlt = ogImageAlt or site.imageAlt -%}
+
+{%- if socialImage.startsWith("/") -%}
+  {%- set socialImage = site.url + socialImage -%}
+{%- endif -%}
+
+<!DOCTYPE html>
+<!--
+
+    Hello, fellow source code explorer.
+
+    Remember when viewing the source of a website
+    was how we learned to build our own?
+
+    The web is still yours to create.
+
+    Built with Eleventy, HTML, CSS and curiosity.
+
+    Daryl Fritz
+    https://darylfritz.com/humans.txt
+
+-->
+<html lang="{{ site.language }}">
 <head>
-  {% include "partials/head.njk" %}
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <script src="/assets/js/theme.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Document metadata -->
+
+  <title>{{ pageTitle | escape }}</title>
+
+  <meta name="description" content="{{ pageDescription | escape }}">
+  <meta name="author" content="{{ site.name | escape }}">
+  <meta name="robots" content="{{ robots or 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' }}">
+  <meta name="format-detection" content="telephone=no,address=no,email=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="canonical" href="{{ canonicalUrl | escape }}">
+  <link rel="author" type="text/plain" href="/humans.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- Appearance -->
+
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+  <!-- Fonts -->
+
+  <link rel="preload" href="/assets/fonts/merriweather-sans-v28-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/roboto-v51-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+
+  <!-- Stylesheets -->
+
+  {% if isHomepage %}
+    <link rel="stylesheet" href="/assets/css/homepage.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="preload" as="image" href="{{ site.image }}" media="(min-width: 701px)">
+  {% else %}
+    <link rel="stylesheet" href="/assets/css/main.css">
+  {% endif %}
+
+  <!-- Open Graph -->
+
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name | escape }}">
+  <meta property="og:title" content="{{ pageTitle | escape }}">
+  <meta property="og:description" content="{{ pageDescription | escape }}">
+  <meta property="og:url" content="{{ canonicalUrl | escape }}">
+  <meta property="og:image" content="{{ socialImage | escape }}">
+  <meta property="og:image:alt" content="{{ socialImageAlt | escape }}">
+
+  <!-- Twitter / X -->
+
+  {% if site.socials.twitter %}
+    <meta name="twitter:site" content="{{ site.socials.twitter }}">
+    <meta name="twitter:creator" content="{{ site.socials.twitter }}">
+  {% endif %}
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ pageTitle | escape }}">
+  <meta name="twitter:description" content="{{ pageDescription | escape }}">
+  <meta name="twitter:image" content="{{ socialImage | escape }}">
+  <meta name="twitter:image:alt" content="{{ socialImageAlt | escape }}">
+
+  <!-- Structured data -->
+
+  {% if isHomepage %}
+    {% include "partials/person-schema.njk" %}
+  {% endif %}
+
+  <!-- Google Tag Manager -->
+
+  {% if site.gtmId %}
+    <script>
+      (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js'
+        });
+
+        var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),
+            dl=l!='dataLayer'?'&l='+l:'';
+
+        j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','{{ site.gtmId }}');
+    </script>
+  {% endif %}
 </head>
 
 <body>
-  {% include "components/header.njk" %}
+  {% if site.gtmId %}
+    <noscript>
+      <iframe
+        title="Google Tag Manager"
+        src="https://www.googletagmanager.com/ns.html?id={{ site.gtmId }}"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden">
+      </iframe>
+    </noscript>
+  {% endif %}
 
   {{ content | safe }}
-
-  <footer class="site-footer">
-    <div class="page">
-      <small>Copyright &copy; {{ (page.date or now) | date("yyyy") }}, {{ site.name }}</small>
-    </div>
-  </footer>
 </body>
 </html>

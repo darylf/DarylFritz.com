@@ -1,0 +1,31 @@
+/* TEAM */
+
+    Creator: Daryl Fritz
+    Role: Designer, Developer, and Maintainer
+    Website: https://darylfritz.com/
+    Location: Greater Toronto Area, Canada
+    GitHub: https://github.com/darylf
+    Mastodon: https://mastodon.social/@DarylFritz
+
+/* SITE */
+
+    Established: May 4, 2006 (domain registration)
+    Language: English (Canada)
+    Standards: HTML5, CSS, JavaScript
+    Generator: Eleventy
+    Templates: Nunjucks
+    Content: Markdown
+    Hosting: GitHub Pages
+
+/* PHILOSOPHY */
+
+    A modern professional website with the soul
+    of an indie website.
+
+    Built with Eleventy, HTML, CSS and curiosity.
+
+/* THANKS */
+
+    The independent web community.
+    The people who still build their own websites.
+    And anyone curious enough to read this file.

@@ -1,0 +1,39 @@
+---
+layout: layouts/page.njk
+title: Sitemap
+subtitle: A map of this little corner of the internet.
+description: A human-readable directory of pages on darylfritz.com.
+---
+
+<p>Everything on this website, organized in one place.</p>
+
+<div class="sitemap-tree">
+  <a class="sitemap-root" href="/">
+    {{ site.url | replace("https://", "") }}/
+  </a>
+
+  <ul aria-label="Website pages">
+    {% for group in navigation.footer %}
+      {% set lastGroup = loop.last %}
+
+      {% for item in group.items %}
+        <li>
+          <span class="sitemap-branch" aria-hidden="true">
+            {%- if lastGroup and loop.last -%}
+              └──
+            {%- else -%}
+              ├──
+            {%- endif -%}
+          </span>
+
+          <a href="{{ item.url }}"
+            {% if page.url == item.url %}
+              aria-current="page"
+            {% endif %}>
+            {{ item.url.substring(1) }}
+          </a>
+        </li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</div>

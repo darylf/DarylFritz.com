@@ -1,8 +1,0 @@
-{
-  "primary": [
-    { "label": "Home", "href": "/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Posts", "href": "/posts/" }
-  ]
-}
-

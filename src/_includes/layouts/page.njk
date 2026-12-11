@@ -1,0 +1,81 @@
+---
+layout: layouts/base.njk
+---
+
+<a class="skip-link" href="#main-content">
+  Skip to content
+</a>
+
+<header class="site-header">
+  <a class="site-brand" href="/">
+    {{ site.name }}
+  </a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      {% for item in navigation.primary %}
+        <li>
+          <a href="{{ item.url }}"
+            {% if page.url == item.url %}
+              aria-current="page"
+            {% endif %}>
+            {{ item.label }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content" class="site-main" tabindex="-1">
+  <header class="page-header">
+    <h1>{{ title | escape }}</h1>
+
+    {% if subtitle %}
+      <p class="page-subtitle">
+        {{ subtitle | escape }}
+      </p>
+    {% endif %}
+
+    {% if published %}
+      <time
+        class="page-date"
+        datetime="{{ published | htmlDateString }}">
+        {{ published | readableDate }}
+      </time>
+    {% endif %}
+  </header>
+
+  <div class="page-content">
+    {{ content | safe }}
+  </div>
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-navigation" aria-label="Footer navigation">
+    {% for group in navigation.footer %}
+      <div class="footer-group">
+        <h2>{{ group.label }}</h2>
+
+        <ul>
+          {% for item in group.items %}
+            <li>
+              <a href="{{ item.url }}"
+                {% if page.url == item.url %}
+                  aria-current="page"
+                {% endif %}>
+                {{ item.label }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </nav>
+
+  <div class="footer-meta">
+    <p>
+      {{ site.footerText }}
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,31 @@
+{
+  "primary": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "About Me",
+      "url": "/about/"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Explore",
+      "items": [
+        { "label": "About Me", "url": "/about/" },
+        { "label": "Now", "url": "/now/" },
+        { "label": "Uses", "url": "/uses/" },
+        { "label": "Links", "url": "/links/" }
+      ]
+    },
+    {
+      "label": "About this website",
+      "items": [
+        { "label": "Colophon", "url": "/colophon/" },
+        { "label": "Changelog", "url": "/changelog/" },
+        { "label": "Sitemap", "url": "/sitemap/" }
+      ]
+    }
+  ]
+}

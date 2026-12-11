@@ -1,5 +1,39 @@
 {
   "name": "Daryl Fritz",
-  "lang": "en"
+  "url": "https://darylfritz.com",
+  "language": "en-CA",
+  "locale": "en_CA",
+  "description": "The personal website of Daryl Fritz, software developer, technology enthusiast and curious human.",
+  "image": "/assets/images/spacecow_08.jpg",
+  "imageAlt": "Graphic identity for Daryl Fritz",
+  "footerText": "Built with Eleventy, HTML, CSS and curiosity.",
+  "gtmId": "GTM-MHD8V83P",
+  "homepage": {
+    "title": "Daryl Fritz | Senior Software Developer | Legacy Systems Modernization",
+    "description": "Daryl Fritz is a senior developer with over 20 years of experience modernizing legacy systems and evolving large C#, Java, and TypeScript codebases."
+  },
+  "person": {
+    "jobTitle": "Senior Software Developer",
+    "description": "Senior developer specializing in legacy systems modernization and evolving large C#, Java, and TypeScript codebases.",
+    "knowsAbout": [
+      "Legacy systems modernization",
+      "C#",
+      "Java",
+      "TypeScript",
+      "Software architecture",
+      "Incremental modernization"
+    ],
+    "address": {
+      "locality": "Toronto",
+      "region": "ON",
+      "country": "CA"
+    }
+  },
+  "socials": {
+    "linkedin": "https://www.linkedin.com/in/darylfritz",
+    "github": "https://github.com/darylf",
+    "mastodon": "https://mastodon.social/@DarylFritz",
+    "lastfm": "https://www.last.fm/user/madcowdzz",
+    "twitter": "@darylfritz"
+  }
 }
-
