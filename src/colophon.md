@@ -32,7 +32,7 @@ This website is built using:
 - Markdown for most of the content
 - HTML and CSS, with a small amount of vanilla JavaScript
 - Git for version control
-- Hosted with [GitHub Pages](https://pages.github.com)
+- Hosted with [Cloudflare Pages](https://pages.cloudflare.com/)
 
 There is no database, CMS, or client-side JavaScript framework. I spend my day job working on complex enterprise systems, so it's a relief to maintain a project where the entire site lives in a Git repository and compiles into plain static files. Simple tools that do one job well are hard to beat.
 

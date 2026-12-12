@@ -126,9 +126,30 @@ The website includes semantic HTML, responsive layouts, reduced-motion support, 
 
 ## Deployment
 
-The website is intended to be hosted on GitHub Pages at [darylfritz.com](https://darylfritz.com).
+The website is hosted on Cloudflare Pages and automatically deployed from the `main` branch on GitHub.
 
-The production website is generated using `npm run build`.
+| Configuration | Value |
+|---|---|
+| Hosting provider | Cloudflare Pages |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `_site` |
+| Production URL | https://darylfritz.com |
+
+### Publishing changes
+
+1. Make changes locally.
+2. Preview the website using `npm start`.
+3. Verify the production build using `npm run build`.
+4. Commit the changes.
+5. Push to `main`.
+6. Confirm the deployment succeeds in the Cloudflare Pages dashboard.
+
+Cloudflare automatically builds and publishes the website. No manual upload or GitHub Actions workflow is required.
+
+### Rollback
+
+Previous production deployments can be restored through the Cloudflare Pages dashboard.
 
 ## Influences
 

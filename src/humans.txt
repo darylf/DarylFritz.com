@@ -15,7 +15,7 @@
     Generator: Eleventy
     Templates: Nunjucks
     Content: Markdown
-    Hosting: GitHub Pages
+    Hosting: Cloudflare Pages
 
 /* PHILOSOPHY */
 
