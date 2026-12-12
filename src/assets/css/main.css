@@ -604,6 +604,30 @@ hr {
   text-underline-offset: 0.18em;
 }
 
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+
+  > img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .footer-navigation {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-meta {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
 
 /* ========================================
    Accessibility
@@ -650,6 +674,20 @@ hr {
     overflow-wrap: break-word;
   }
 
+    .site-footer {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+
+      > img {
+        justify-self: center;
+      }
+
+      .footer-navigation {
+        grid-column: 1 / -1;
+        gap: 1rem;
+      }
+    }
+
   .page-content .image-float-right {
     float: none;
     width: 120px;
@@ -665,6 +703,7 @@ hr {
     padding: 1rem;
   }
 }
+
 
 @media (max-width: 400px) {
   .footer-navigation {
